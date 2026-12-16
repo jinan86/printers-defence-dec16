@@ -26,6 +26,8 @@ def validate(entry: str) -> None:
         raise ValueError(f"entry must be 1-200 characters, got {len(entry)}")
     if not entry.strip():
         raise ValueError("entry must not be only whitespace")
+    if entry != entry.strip():
+        raise ValueError("entry must not carry leading or trailing space")
     entry.encode("utf-8")  # raises if not encodable as UTF-8
 
 
